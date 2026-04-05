@@ -1,0 +1,306 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300;400;500;600&family=Noto+Naskh+Arabic:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Andalousía Melody Theme - Based on Business Card */
+    --background: 0 0% 5%; /* #0d0d0d */
+    --background-light: 0 0% 10%; /* #1a1a1a */
+    --foreground: 45 30% 95%; /* #f5f5dc beige clair */
+    --foreground-muted: 45 20% 75%;
+    
+    --card: 0 0% 8%;
+    --card-foreground: 45 30% 95%;
+    --popover: 0 0% 8%;
+    --popover-foreground: 45 30% 95%;
+    
+    /* Gold/Copper Primary */
+    --primary: 43 74% 52%; /* #d4af37 gold */
+    --primary-foreground: 0 0% 5%;
+    
+    --secondary: 0 0% 12%;
+    --secondary-foreground: 45 30% 95%;
+    
+    --muted: 0 0% 15%;
+    --muted-foreground: 45 15% 65%;
+    
+    --accent: 43 74% 52%;
+    --accent-foreground: 0 0% 5%;
+    
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    
+    --border: 43 40% 25%;
+    --input: 0 0% 15%;
+    --ring: 43 74% 52%;
+    --radius: 0.5rem;
+    
+    /* Custom Andalousía Colors */
+    --andalusia-gold: 43 74% 52%; /* #d4af37 */
+    --andalusia-gold-dark: 43 60% 40%; /* #b8860b */
+    --andalusia-copper: 30 55% 50%; /* #cd7f32 */
+    --andalusia-emerald: 150 35% 27%; /* #2d5a4a */
+    --andalusia-emerald-light: 150 35% 37%; /* #3d7a5f */
+    --andalusia-garnet: 0 100% 27%; /* #8b0000 */
+    --andalusia-cream: 45 30% 95%; /* #f5f5dc */
+    --andalusia-black: 0 0% 5%; /* #0d0d0d */
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Inter', sans-serif;
+    background: linear-gradient(180deg, hsl(0 0% 5%) 0%, hsl(0 0% 7%) 100%);
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Playfair Display', 'Cormorant Garamond', serif;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+  }
+  
+  /* Arabic font support */
+  [dir="rtl"] body {
+    font-family: 'Noto Naskh Arabic', 'Inter', sans-serif;
+  }
+  
+  [dir="rtl"] h1, [dir="rtl"] h2, [dir="rtl"] h3, [dir="rtl"] h4, [dir="rtl"] h5, [dir="rtl"] h6 {
+    font-family: 'Noto Naskh Arabic', 'Playfair Display', serif;
+  }
+}
+
+@layer components {
+  /* Andalusian decorative patterns */
+  .andalusian-pattern {
+    background-image: 
+      radial-gradient(circle at 20% 20%, hsl(43 74% 52% / 0.03) 0%, transparent 40%),
+      radial-gradient(circle at 80% 80%, hsl(150 35% 27% / 0.05) 0%, transparent 40%);
+  }
+  
+  /* Islamic geometric pattern overlay */
+  .pattern-islamic {
+    background-image: url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23d4af37' fill-opacity='0.04'%3E%3Cpath d='M40 0L80 40L40 80L0 40L40 0zm0 10L70 40L40 70L10 40L40 10z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+  
+  /* Entrelacs border decoration */
+  .border-entrelacs {
+    position: relative;
+  }
+  
+  .border-entrelacs::before,
+  .border-entrelacs::after {
+    content: '';
+    position: absolute;
+    width: 60px;
+    height: 60px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M10 10 Q30 10 30 30 Q30 50 50 50 Q70 50 70 30 Q70 10 90 10' stroke='%23d4af37' stroke-width='1' fill='none' opacity='0.5'/%3E%3C/svg%3E");
+    background-size: contain;
+    background-repeat: no-repeat;
+  }
+  
+  .border-entrelacs::before {
+    top: -10px;
+    left: -10px;
+  }
+  
+  .border-entrelacs::after {
+    bottom: -10px;
+    right: -10px;
+    transform: rotate(180deg);
+  }
+  
+  /* Gold gradient text */
+  .text-gold-gradient {
+    background: linear-gradient(135deg, #d4af37 0%, #b8860b 50%, #cd7f32 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  
+  /* Copper gradient text */
+  .text-copper-gradient {
+    background: linear-gradient(135deg, #cd7f32 0%, #b87333 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  
+  /* Decorative border */
+  .border-gold-subtle {
+    border-color: hsl(43 74% 52% / 0.3);
+  }
+  
+  /* Hover lift effect with gold shadow */
+  .hover-lift {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+  
+  .hover-lift:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 40px -12px hsl(43 74% 52% / 0.2);
+  }
+  
+  /* Button styles - Gold/Copper */
+  .btn-primary {
+    @apply px-6 py-3 font-medium rounded-md relative overflow-hidden;
+    background: linear-gradient(135deg, #d4af37 0%, #b8860b 100%);
+    color: hsl(0 0% 5%);
+    transition: all 0.3s ease;
+  }
+  
+  .btn-primary:hover {
+    background: linear-gradient(135deg, #e4bf47 0%, #c8961b 100%);
+    box-shadow: 0 8px 25px -5px hsl(43 74% 52% / 0.4);
+    transform: translateY(-2px);
+  }
+  
+  .btn-outline {
+    @apply px-6 py-3 border-2 font-medium rounded-md;
+    border-color: #d4af37;
+    color: #d4af37;
+    background: transparent;
+    transition: all 0.3s ease;
+  }
+  
+  .btn-outline:hover {
+    background: linear-gradient(135deg, #d4af37 0%, #b8860b 100%);
+    color: hsl(0 0% 5%);
+    border-color: transparent;
+  }
+  
+  /* Section padding */
+  .section-padding {
+    @apply py-16 md:py-24 px-4 sm:px-6 lg:px-8;
+  }
+  
+  /* Container */
+  .container-custom {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+  
+  /* Card with gold border */
+  .card-gold {
+    @apply bg-card/80 backdrop-blur-sm;
+    border: 1px solid hsl(43 74% 52% / 0.2);
+    position: relative;
+  }
+  
+  .card-gold::before {
+    content: '';
+    position: absolute;
+    inset: -1px;
+    background: linear-gradient(135deg, hsl(43 74% 52% / 0.3) 0%, transparent 50%, hsl(43 74% 52% / 0.1) 100%);
+    border-radius: inherit;
+    z-index: -1;
+  }
+  
+  /* Arabic subtitle styling */
+  .arabic-subtitle {
+    font-family: 'Noto Naskh Arabic', serif;
+    font-size: 1.5rem;
+    color: hsl(43 74% 52%);
+    letter-spacing: 0.1em;
+  }
+  
+  /* Treble clef decoration */
+  .treble-clef {
+    position: relative;
+  }
+  
+  .treble-clef::before {
+    content: '𝄞';
+    position: absolute;
+    font-size: 3rem;
+    color: hsl(43 74% 52% / 0.15);
+    right: -20px;
+    top: -20px;
+  }
+  
+  /* Input focus gold border */
+  .input-gold:focus {
+    border-color: #d4af37;
+    box-shadow: 0 0 0 2px hsl(43 74% 52% / 0.2);
+  }
+  
+  /* Accordion gold border */
+  .accordion-gold {
+    border-left: 3px solid hsl(43 74% 52% / 0.5);
+  }
+  
+  /* Footer arabesque border */
+  .footer-arabesque {
+    position: relative;
+  }
+  
+  .footer-arabesque::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, 
+      transparent 0%, 
+      hsl(43 74% 52% / 0.5) 20%, 
+      hsl(43 74% 52% / 0.8) 50%, 
+      hsl(43 74% 52% / 0.5) 80%, 
+      transparent 100%
+    );
+  }
+}
+
+@layer utilities {
+  /* Animation utilities */
+  .animate-fade-in {
+    animation: fadeIn 0.6s ease-out forwards;
+  }
+  
+  .animate-slide-up {
+    animation: slideUp 0.6s ease-out forwards;
+  }
+  
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  
+  @keyframes slideUp {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
+  /* Shimmer effect for gold elements */
+  .shimmer {
+    background: linear-gradient(
+      90deg,
+      hsl(43 74% 52%) 0%,
+      hsl(43 90% 65%) 50%,
+      hsl(43 74% 52%) 100%
+    );
+    background-size: 200% 100%;
+    animation: shimmer 2s infinite;
+  }
+  
+  @keyframes shimmer {
+    0% { background-position: -200% 0; }
+    100% { background-position: 200% 0; }
+  }
+}
